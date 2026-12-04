@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EMBER &amp; CO. · Small-batch hot sauce</title>
+<style>
+:root{--bg:#0a0908;--tx:#f6efe6;--mu:#a89c90;--or:#ff5a00;--or2:#ff8a2b;--ln:#2b2420;color-scheme:dark;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 700px at 70% 10%,#2a1405,transparent 60%),var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,sans-serif;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.14;mix-blend-mode:overlay;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+h1,h2,h3,.big{font-family:Impact,Haettenschweiler,"Arial Narrow Bold",sans-serif;text-transform:uppercase;font-weight:400;margin:0;letter-spacing:.01em}
+#c{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:calc(16px + env(safe-area-inset-top,0px)) 22px 16px}
+.logo{font:400 22px Impact,sans-serif;letter-spacing:.08em}.logo i{color:var(--or);font-style:normal}
+#cart{border:1.5px solid var(--or);color:var(--or2);border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;background:#0a0908aa;backdrop-filter:blur(8px)}
+section{position:relative;z-index:2}
+.hero{height:100svh;min-height:600px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 22px 56px;text-align:center;overflow:hidden}
+.big{position:absolute;z-index:0;top:50%;left:50%;transform:translate(-50%,-56%);font-size:clamp(110px,38vw,460px);line-height:.8;color:var(--or);white-space:nowrap;display:flex}
+.big span{display:inline-block}
+.hero p{position:relative;max-width:420px;margin:0 0 22px;font-size:17px;color:var(--tx)}
+.btn{display:inline-block;background:var(--or);color:#0a0908;border:0;border-radius:999px;padding:15px 30px;font:700 16px system-ui;text-decoration:none;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 12px 34px #ff5a0066}
+.marq{background:var(--or);color:#0a0908;overflow:hidden;white-space:nowrap;padding:14px 0;transform:rotate(-1.5deg);margin:0 -10px}
+.marq div{display:inline-block;animation:m 22s linear infinite;font:400 30px Impact,sans-serif;letter-spacing:.06em}
+@keyframes m{to{transform:translateX(-50%)}}
+.pad{max-width:1100px;margin:0 auto;padding:0 22px}
+.step{min-height:85vh;display:flex;align-items:center}
+.step>div,.flav{max-width:440px}
+.num{color:var(--or);font:400 20px Impact;letter-spacing:.2em}
+h2{font-size:clamp(46px,9vw,92px);line-height:.92;margin:10px 0 16px}
+.step p,.flav p{color:var(--mu);font-size:18px}
+.flavs .flav{margin-left:auto;min-height:75vh;display:flex;flex-direction:column;justify-content:center}
+.flav h3{font-size:clamp(44px,8vw,76px);line-height:.95}
+.heat{display:flex;gap:6px;margin-top:10px}.heat b{width:26px;height:8px;border-radius:4px;background:var(--ln)}.heat b.on{background:var(--or)}
+.tag{display:inline-block;border:1px solid var(--ln);border-radius:999px;padding:4px 12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--or2);margin-bottom:12px;width:max-content}
+.ing{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:26px}
+.ing div{background:#15110f;border:1px solid var(--ln);border-radius:16px;padding:22px 16px;transition:transform .3s,border-color .3s}
+.ing div:hover{transform:translateY(-6px);border-color:var(--or)}.ing em{font-style:normal;font-size:32px;display:block}.ing b{display:block;margin-top:8px}.ing span{color:var(--mu);font-size:14px}
+.shop{padding:110px 0 80px}
+.prods{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:30px}
+.prod{background:linear-gradient(160deg,#1c1511,#0f0c0a);border:1px solid var(--ln);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:6px}
+.prod h3{font-size:34px}.prod .pr{font:400 28px Impact;color:var(--or2)}.prod p{color:var(--mu);margin:0 0 10px}
+.prod .dot{width:46px;height:46px;border-radius:50%;margin-bottom:8px}
+footer{position:relative;z-index:2;text-align:center;color:var(--mu);font-size:13px;padding:30px 20px 50px;border-top:1px solid var(--ln)}
+@media(max-width:800px){.step>div,.flav{max-width:none;background:#0a0908cc;backdrop-filter:blur(6px);padding:20px;border-radius:18px}.flavs .flav{margin:0}}
+</style></head><body>
+<canvas id="c"></canvas>
+<nav><div class="logo">EMBER<i>&amp;</i>CO.</div><div id="cart">Cart · 0</div></nav>
+
+<section class="hero" id="hero">
+<h1 class="big" id="big" aria-label="Ember"></h1>
+<p>Small-batch hot sauce. Smoked slow, charred hard, bottled loud.</p>
+<a class="btn" href="#shop">Shop the heat</a>
+</section>
+
+<div class="marq"><div>SMOKED &nbsp;★&nbsp; CHARRED &nbsp;★&nbsp; SMALL BATCH &nbsp;★&nbsp; NO SHORTCUTS &nbsp;★&nbsp; SMOKED &nbsp;★&nbsp; CHARRED &nbsp;★&nbsp; SMALL BATCH &nbsp;★&nbsp; NO SHORTCUTS &nbsp;★&nbsp;</div></div>
+
+<section id="story" class="pad">
+<div class="step"><div class="rv"><div class="num">01</div><h2>Fire first</h2><p>Every batch starts over real flame. Chilies are charred until the skins blister and the kitchen smells like a bonfire.</p></div></div>
+<div class="step"><div class="rv"><div class="num">02</div><h2>Slow &amp; smoked</h2><p>Hours of low smoke turn raw heat into something deep, sweet and dangerous.</p></div></div>
+<div class="step"><div class="rv"><div class="num">03</div><h2>Bottled loud</h2><p>Nothing hidden, nothing watered down. Just flavour that makes dinner a better idea.</p></div></div>
+</section>
+
+<section id="flavors" class="pad flavs">
+<div class="rv" style="padding:60px 0 0;text-align:right"><div class="num">THE LINEUP</div><h2>Pick your burn</h2></div>
+<div class="flav rv"><span class="tag">Heat 4 / 5</span><h3>Smoked Habanero</h3><p>Fruity fire with a campfire finish. The one that started it all.</p><div class="heat"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b></b></div></div>
+<div class="flav rv"><span class="tag">Heat 3 / 5</span><h3>Chili Honey</h3><p>Sticky, sweet and slow-burning. Made for wings, pizza and bad decisions.</p><div class="heat"><b class="on"></b><b class="on"></b><b class="on"></b><b></b><b></b></div></div>
+<div class="flav rv"><span class="tag">Heat 2 / 5</span><h3>Black Garlic</h3><p>Dark, savoury and rich. Heat that sits quietly in the back.</p><div class="heat"><b class="on"></b><b class="on"></b><b></b><b></b><b></b></div></div>
+</section>
+
+<section id="ingredients" class="pad" style="padding-top:90px">
+<div class="rv"><div class="num">WHAT’S INSIDE</div><h2>Short list.<br>Big flavour.</h2></div>
+<div class="ing rv"><div><em>🌶️</em><b>Smoked habanero</b><span>Fruity heat</span></div><div><em>🧄</em><b>Black garlic</b><span>Sweet &amp; deep</span></div><div><em>🔥</em><b>Charred chili</b><span>Flame-roasted</span></div><div><em>🍯</em><b>Raw honey</b><span>Slow sweetness</span></div><div><em>🧂</em><b>Sea salt</b><span>Flaky &amp; clean</span></div><div><em>🍎</em><b>Cider vinegar</b><span>Bright finish</span></div></div>
+</section>
+
+<section id="shop" class="pad shop">
+<div class="rv"><div class="num">SHOP</div><h2>Take it home</h2></div>
+<div class="prods rv">
+<div class="prod"><div class="dot" style="background:#ff5a00"></div><h3>Smoked Habanero</h3><p>150 ml · Heat 4/5</p><div class="pr">$14</div><button class="btn add">Add to cart</button></div>
+<div class="prod"><div class="dot" style="background:#c8102e"></div><h3>Chili Honey</h3><p>150 ml · Heat 3/5</p><div class="pr">$14</div><button class="btn add">Add to cart</button></div>
+<div class="prod"><div class="dot" style="background:#3a1d0a;border:1px solid #6b3b17"></div><h3>Black Garlic</h3><p>150 ml · Heat 2/5</p><div class="pr">$14</div><button class="btn add">Add to cart</button></div>
+</div></section>
+<footer>© 2026 EMBER &amp; CO. · Demo design, not a real shop</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.150.1/build/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+var big=document.getElementById('big');
+'EMBER'.split('').forEach(function(ch){var s=document.createElement('span');s.textContent=ch;big.appendChild(s)});
+gsap.from('#big span',{yPercent:110,opacity:0,stagger:.09,duration:1.2,ease:'power4.out'});
+gsap.to('#big',{yPercent:-12,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+gsap.utils.toArray('.rv').forEach(function(el){gsap.from(el,{y:60,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}})});
+var n=0,cart=document.getElementById('cart');
+document.querySelectorAll('.add').forEach(function(b){b.addEventListener('click',function(){n++;cart.textContent='Cart · '+n;gsap.fromTo(cart,{scale:1.35},{scale:1,duration:.7,ease:'elastic.out(1,.4)'});b.textContent='Added ✓';setTimeout(function(){b.textContent='Add to cart'},1200)})});
+
+try{(function(){
+var cv=document.getElementById('c'),T=THREE;
+var r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+r.setPixelRatio(Math.min(devicePixelRatio,2));r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.1;r.outputEncoding=T.sRGBEncoding;
+var sc=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.1,100);cam.position.set(0,.4,9.8);cam.lookAt(0,0,0);
+function size(){r.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}size();addEventListener('resize',size);
+// reflection environment (soft boxes)
+var env=new T.Scene();env.background=new T.Color(0x030201);
+function box(w,h,c,k,x,y,z,rx,ry){var m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(k),side:2}));m.position.set(x,y,z);m.rotation.set(rx||0,ry||0,0);env.add(m)}
+box(6,10,0xffffff,6,-7,2,3,0,1.2);box(6,10,0xff6a1a,7,7,1,-2,0,-1.2);box(14,4,0xffffff,5,0,7,0,1.57,0);box(10,3,0xffa050,4,0,-1,-8,0,0);box(4,10,0xffffff,3,5,2,6,0,-.9);
+var pm=new T.PMREMGenerator(r);sc.environment=pm.fromScene(env,.03).texture;
+// jar
+var jar=new T.Group(),P=function(x,y){return new T.Vector2(x,y)};
+var gp=[P(0,0),P(.84,0),P(1,.12),P(1,1.5),P(.9,1.76),P(.64,1.88),P(.64,2.06)];
+var glass=new T.Mesh(new T.LatheGeometry(gp,96),new T.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.2,roughness:.03,metalness:0,clearcoat:1,clearcoatRoughness:.02,envMapIntensity:2.6,side:2,depthWrite:false}));
+var sauceMat=new T.MeshPhysicalMaterial({color:0xff5a00,roughness:.32,clearcoat:.7,emissive:0xff3300,emissiveIntensity:.18});
+var sauce=new T.Mesh(new T.LatheGeometry([P(0,.05),P(.88,.05),P(.94,.14),P(.94,1.38),P(0,1.38)],64),sauceMat);
+var lidMat=new T.MeshStandardMaterial({color:0x0c0b0a,metalness:1,roughness:.32,envMapIntensity:1.6});
+var lid=new T.Mesh(new T.CylinderGeometry(.74,.74,.44,64),lidMat);lid.position.y=2.26;
+var ring=new T.Mesh(new T.TorusGeometry(.7,.045,16,64),new T.MeshStandardMaterial({color:0xff5a00,metalness:.8,roughness:.3}));ring.rotation.x=Math.PI/2;ring.position.y=2.05;
+var lc=document.createElement('canvas');lc.width=1024;lc.height=512;var lx=lc.getContext('2d'),ltex=new T.CanvasTexture(lc);ltex.encoding=T.sRGBEncoding;ltex.anisotropy=8;
+function label(name){lx.fillStyle='#0b0a09';lx.fillRect(0,0,1024,512);lx.strokeStyle='#ff5a00';lx.lineWidth=10;lx.strokeRect(24,24,976,464);
+lx.fillStyle='#ff5a00';lx.textAlign='center';lx.font='64px Impact,sans-serif';lx.fillText('EMBER & CO.',512,120);
+lx.fillStyle='#f6efe6';lx.font='110px Impact,sans-serif';var w=name.split(' ');lx.fillText(w[0].toUpperCase(),512,265);lx.fillText((w[1]||'SAUCE').toUpperCase(),512,375);
+lx.fillStyle='#ff8a2b';lx.font='34px system-ui';lx.fillText('HOT SAUCE · 150 ML · SMALL BATCH',512,450);ltex.needsUpdate=true}label('Smoked Habanero');
+var lab=new T.Mesh(new T.CylinderGeometry(1.012,1.012,1.0,64,1,true,-Math.PI*.55,Math.PI*1.1),new T.MeshStandardMaterial({map:ltex,roughness:.55}));lab.position.y=.78;
+jar.add(sauce,glass,lid,ring,lab);jar.position.y=-1.15;sc.add(jar);
+// lights
+var key=new T.DirectionalLight(0xffffff,2.2);key.position.set(3,5,6);sc.add(key);
+var rim=new T.PointLight(0xff5a00,70,0,2);rim.position.set(-3.5,2,-3);sc.add(rim);
+var mouse=new T.PointLight(0xffa050,35,0,2);mouse.position.set(0,2,4);sc.add(mouse);
+addEventListener('pointermove',function(e){mouse.position.x=(e.clientX/innerWidth-.5)*9;mouse.position.y=2-(e.clientY/innerHeight-.5)*5});
+// steam + spice
+var sc2=document.createElement('canvas');sc2.width=sc2.height=64;var sx=sc2.getContext('2d'),g=sx.createRadialGradient(32,32,2,32,32,32);g.addColorStop(0,'rgba(255,255,255,.9)');g.addColorStop(1,'rgba(255,255,255,0)');sx.fillStyle=g;sx.fillRect(0,0,64,64);
+var N=40,sp=new Float32Array(N*3),sd=[];for(var i=0;i<N;i++){sd.push({s:.25+Math.random()*.4,p:Math.random()*6,x:(Math.random()-.5)*.5});sp[i*3+1]=2.4+Math.random()*2.4}
+var sg=new T.BufferGeometry();sg.setAttribute('position',new T.BufferAttribute(sp,3));
+var steam=new T.Points(sg,new T.PointsMaterial({size:1.1,map:new T.CanvasTexture(sc2),transparent:true,opacity:.14,depthWrite:false}));jar.add(steam);
+var M=170,pp=new Float32Array(M*3),pc=new Float32Array(M*3),pd=[],cols=[0xff5a00,0xff8a2b,0xffc15a,0xb3120a];
+for(i=0;i<M;i++){pd.push({a:Math.random()*6.28,r:1.5+Math.random()*1.8,y:Math.random()*3-.2,s:.15+Math.random()*.4});var c=new T.Color(cols[i%4]);pc.set([c.r,c.g,c.b],i*3)}
+var pg=new T.BufferGeometry();pg.setAttribute('position',new T.BufferAttribute(pp,3));pg.setAttribute('color',new T.BufferAttribute(pc,3));
+var spice=new T.Points(pg,new T.PointsMaterial({size:.05,vertexColors:true,transparent:true,opacity:.9,blending:T.AdditiveBlending,depthWrite:false}));jar.add(spice);
+// scroll state
+var S={x:0,rot:0},xo=innerWidth>800?2.5:0,mob=innerWidth<=800;
+if(mob)jar.scale.setScalar(.85);
+gsap.to(S,{rot:Math.PI*8,ease:'none',scrollTrigger:{trigger:document.body,start:'top top',end:'bottom bottom',scrub:.6}});
+function go(t,x,s,e){gsap.to(S,{x:x,ease:'none',scrollTrigger:{trigger:t,start:s,end:e,scrub:true}})}
+go('#story',xo,'top 80%','top 30%');go('#flavors',-xo,'top 70%','top 20%');go('#ingredients',0,'top 80%','top 30%');
+if(mob)gsap.to(cv,{opacity:.3,scrollTrigger:{trigger:'#story',start:'top 80%',end:'top 40%',scrub:true}});
+var FL=[['Smoked Habanero',0xff5a00],['Chili Honey',0xc8102e],['Black Garlic',0x3a1d0a]];
+function setF(i){var c=new T.Color(FL[i][1]);gsap.to(sauceMat.color,{r:c.r,g:c.g,b:c.b,duration:.8});gsap.to(sauceMat.emissive,{r:c.r,g:c.g,b:c.b,duration:.8});label(FL[i][0])}
+document.querySelectorAll('.flav').forEach(function(el,i){ScrollTrigger.create({trigger:el,start:'top 60%',end:'bottom 40%',onToggle:function(s){if(s.isActive)setF(i)}})});
+ScrollTrigger.create({trigger:'#ingredients',start:'top 70%',onEnter:function(){setF(0)}});
+ScrollTrigger.create({trigger:'#story',start:'top 80%',onEnterBack:function(){setF(0)}});
+var clock=new T.Clock(),auto=0;
+r.setAnimationLoop(function(){var dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;auto+=dt*.3;
+jar.rotation.y=auto+S.rot;jar.position.x+=(S.x-jar.position.x)*.08;jar.position.y=-1.15+Math.sin(t*1.2)*.06;jar.rotation.z=Math.sin(t*.8)*.03;
+for(var i=0;i<N;i++){var d=sd[i];sp[i*3+1]+=dt*d.s;if(sp[i*3+1]>4.8)sp[i*3+1]=2.4;sp[i*3]=d.x+Math.sin(t*.8+d.p)*.25;sp[i*3+2]=Math.cos(t*.6+d.p)*.2}sg.attributes.position.needsUpdate=true;
+for(i=0;i<M;i++){var q=pd[i];q.a+=dt*q.s;pp[i*3]=Math.cos(q.a)*q.r;pp[i*3+2]=Math.sin(q.a)*q.r*.6;pp[i*3+1]=q.y+Math.sin(t+q.a*2)*.15}pg.attributes.position.needsUpdate=true;
+steam.rotation.y=-jar.rotation.y;spice.rotation.y=-jar.rotation.y*.7;
+r.render(sc,cam)});
+})()}catch(e){document.getElementById('c').style.display='none'}
+</script>
+</body></html>
